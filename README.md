@@ -28,21 +28,23 @@ The project uses 11 datasets containing financial and stock market information.
 | 2 | `annual_p_l2` | Additional annual financial metrics and growth data |
 | 3 | `balance_sheet_final` | Assets, liabilities, debt and equity |
 | 4 | `cash_flow_statments_final` | Cash flow and free cash flow information |
-| 5 | `other_metrics_final` | Additional financial and valuation metrics |
+| 5 | `other_metrics_final` | Additional company financial and operational metrics |
 | 6 | `price_final` | Stock prices, returns and trading indicators |
 | 7 | `ratios1` | Financial ratios and company performance indicators |
 | 8 | `ratios2` | Historical financial ratios and averages |
 | 9 | `quarterp_l1` | Quarterly profit and loss information |
 | 10 | `quarterp_l2` | Additional quarterly profit and loss information |
-| 11 | `t1prices` | Previous trading day's price information |
+| 11 | `t1prices` | Previous trading-day price information |
 
-**Note:** These descriptions are based on the fields used in the SQL analysis. Exact column definitions, reporting periods and units should be verified against the original data source.
+**Note:** These descriptions are based on the dataset names and fields used in the SQL analysis. Exact column definitions, reporting periods and units should be verified against the original data source.
 
 ## 4. Data Period and Coverage
 
-The dataset covers approximately **4,668 Indian listed companies** with BSE and NSE identifiers. The financial data is primarily anchored to **March 2024 (FY2023–24)**, with the latest annual and quarterly reporting periods generally corresponding to March 2024 (Q4 FY24).
+The dataset covers approximately **4,668 Indian listed companies** with BSE and NSE identifiers.
 
-The dataset also includes historical financial information and market-performance metrics covering periods of up to **10 years**, depending on the individual metric and company.
+The financial data is primarily anchored to **March 2024 (FY2023–24)**, with the latest annual and quarterly reporting periods generally corresponding to March 2024 (Q4 FY24).
+
+The dataset also contains historical financial information and market-performance metrics covering periods of up to **10 years**, depending on the individual metric and company.
 
 ### Coverage by Dataset Category
 
@@ -54,13 +56,13 @@ The dataset also includes historical financial information and market-performanc
 | Cash Flow | Latest available cash flow information and historical comparisons. |
 | Financial Ratios | Current financial ratios, preceding-year comparisons and historical averages. |
 | Other Metrics | Company-level financial, valuation and trading indicators. |
-| Stock Prices and Technical Indicators | Current price snapshots, moving averages, trading volumes, technical indicators and historical returns. |
+| Stock Prices and Technical Indicators | Stock price snapshots, moving averages, trading volumes, technical indicators and historical returns. |
 
 ### Important Date Considerations
 
 - The majority of companies have a latest annual reporting date of March 2024 (`202403`).
 - The majority of companies have a latest quarterly reporting date of March 2024 (`202403`).
-- Some companies have earlier reporting dates because of differences in their reporting periods or available records.
+- Some companies have earlier reporting dates because of differences in reporting periods or available records.
 - Historical metrics include comparisons over 3, 5, 7 and 10 years, depending on the field.
 - Exact snapshot dates for current stock prices and technical indicators are not available in the dataset.
 
@@ -68,23 +70,23 @@ The dataset also includes historical financial information and market-performanc
 
 ## 5. SQL Concepts Used
 
-The project uses the following SQL concepts in its financial and stock-market analysis:
+The project uses the following SQL concepts:
 
 - `SELECT` – Retrieves relevant company and financial information.
 - `FROM` – Specifies the source table.
 - `JOIN` – Combines multiple financial datasets.
-- `ON` – Connects datasets using the common `join_key`.
+- `ON` – Specifies the matching condition used to connect datasets.
 - `WHERE` – Filters companies based on financial and market conditions.
 - `AND` – Applies multiple filtering conditions.
 - `IS NOT NULL` – Excludes records with missing values.
-- Comparison operators (`>`, `<`, `>=`) – Compares financial metrics and screening thresholds.
+- Comparison operators (`>`, `<`, `>=`) – Compares financial metrics against screening thresholds.
 - `ORDER BY` – Sorts query results.
 - `DESC` – Displays results in descending order.
 - Table aliases – Simplifies queries using short table names.
 
 ## 6. Financial and Stock Market Analysis
 
-The project contains 25 SQL queries divided into five categories.
+The project contains 25 analytical SQL queries divided into five categories.
 
 ### 1. Growth and Profitability
 
@@ -96,8 +98,8 @@ The project contains 25 SQL queries divided into five categories.
 
 ### 2. Debt and Financial Strength
 
-6. Companies with increasing debt and low interest coverage.
-7. Companies with debt-to-equity above 1 and low interest coverage.
+6. Companies with increasing debt and low interest coverage (below 3).
+7. Companies with debt-to-equity above 1 and low interest coverage (below 2).
 8. Companies where interest expense exceeds operating cash flow.
 9. Companies with increasing debt and declining operating profit.
 10. Companies with secured loans greater than unsecured loans.
@@ -121,7 +123,7 @@ The project contains 25 SQL queries divided into five categories.
 ### 5. Stock Market and Company Performance
 
 21. Companies with positive one-year stock returns but negative profit growth.
-22. Companies with negative three-year stock returns despite positive sales growth.
+22. Companies with negative three-year stock returns despite positive sales growth above 10%.
 23. Companies with stock price above the 200-day moving average and Piotroski score of at least 7.
 24. Companies with current price above previous-day price and trading volume above the monthly average.
 25. Companies with one-year stock returns greater than three-year stock returns.
@@ -130,7 +132,7 @@ The project contains 25 SQL queries divided into five categories.
 
 All 11 datasets are connected using the common column `join_key`.
 
-SQL JOIN operations are used to combine financial statement data, balance sheet information, cash flow data, financial ratios and stock market information.
+SQL `JOIN` operations are used to combine financial statement data, balance sheet information, cash flow data, financial ratios and stock market information.
 
 This allows financial and market-related information to be analysed together.
 
@@ -138,10 +140,11 @@ This allows financial and market-related information to be analysed together.
 
 1. Download the Financial Sheets dataset from Kaggle.
 2. Import the 11 datasets into PostgreSQL.
-3. Verify the table names and column names.
+3. Verify the table names, column names and data types.
 4. Check that the common `join_key` is available for joining the datasets.
 5. Open the SQL script in DBeaver.
-6. Execute the queries individually to review the results.
+6. Execute the queries individually.
+7. Review the results to identify financial and stock-market trends.
 
 ## 9. Project Structure
 
@@ -160,10 +163,11 @@ financial-performance-stock-market-analysis/
 ## 10. Key Assumptions and Considerations
 
 - The common `join_key` is used to connect the datasets.
-- Screening thresholds are analytical criteria used for this project and are not universal financial standards.
 - A market capitalisation filter above 500 represents companies with market capitalisation greater than ₹500 crore, where that filter is applied.
+- Screening thresholds are analytical criteria used for this project and are not universal financial standards.
 - Financial metrics should be interpreted with their reporting periods and units in mind.
-- Banks are included in the dataset. Their debt, interest coverage and cash flow should be interpreted carefully because banking businesses operate differently from non-financial companies.
+- Banks are included in the dataset. Their debt, interest coverage and cash flow indicators should be interpreted carefully because banking businesses operate differently from non-financial companies.
+- The reliability of cross-table comparisons depends on the accuracy and uniqueness of the `join_key` values.
 - Historical financial performance does not guarantee future performance.
 
 ## 11. Tools and Technologies
@@ -181,6 +185,7 @@ financial-performance-stock-market-analysis/
 - The analysis is based on historical financial and stock-market data and does not predict future returns.
 - Stock-price snapshot dates are not explicitly available for all market-related fields.
 - Financial ratios and screening criteria may not be equally suitable for every industry.
+- The queries have not been presented as a complete credit-rating model or investment valuation model.
 
 ## 13. Disclaimer
 
